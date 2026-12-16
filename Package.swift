@@ -7,7 +7,7 @@ let package = Package(
     platforms: [.macOS(.v26)],
     dependencies: [
         // One shared menu bar icon with the other MP Consulting menu bar apps.
-        .package(url: "https://github.com/mp-consulting/menubar-kit.git", from: "0.3.1"),
+        .package(url: "https://github.com/mp-consulting/menubar-kit.git", from: "0.3.2"),
     ],
     targets: [
         // Pure logic (grid geometry, shortcut strings, config, Divvy import): testable without a UI.
