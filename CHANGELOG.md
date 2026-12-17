@@ -6,6 +6,12 @@ All notable changes to Panes are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Panes shares one menu bar icon with the other MP Consulting menu bar apps while two or more are running
+  ([menubar-kit](https://github.com/mp-consulting/menubar-kit)). Choosing Panes there opens the grid; right-clicking
+  it gives Settings and Quit, as Panes' own icon does. Settings → General → Startup → "Share one icon with other MP
+  Consulting apps" keeps Panes' own icon.
+
 ## [1.6.3] - 2026-10-22
 
 ### Changed

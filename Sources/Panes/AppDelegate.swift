@@ -1,5 +1,6 @@
 import AppKit
 import Carbon
+import MPMenuBarKit
 import PanesCore
 import SwiftUI
 
@@ -7,6 +8,15 @@ import SwiftUI
     private let store = Store()
     private lazy var updater = Updater(store: store)
     private var statusItem: NSStatusItem!
+    /// The shared menu bar icon of the MP Consulting apps. While grouped, Panes' own icon is hidden,
+    /// choosing Panes there opens the grid, and its right-click menu carries Settings and Quit.
+    private lazy var group = MenuBarGroup(
+        member: MenuBarMember(
+            id: Bundle.main.bundleIdentifier ?? "com.mpconsulting.Panes",
+            name: "Panes", symbol: "square.grid.3x3.topleft.filled", order: 40, actions: groupActions),
+        // The grid places itself on the target window's screen, not under the icon.
+        onOpen: { [weak self] _ in self?.showGrid() },
+        onAction: { [weak self] action in self?.performGroupAction(action) })
     private var settingsWindow: NSWindow?
     private lazy var gridPanel = GridPanelController(
         store: store,
@@ -27,6 +37,9 @@ import SwiftUI
         }
         // Lit while the grid is open, as a menu-bar extra is while its menu is.
         gridPanel.visibilityChanged = { [weak self] visible in self?.statusItem.button?.highlight(visible) }
+        store.menuBarGroup = group
+        group.start()
+        syncGroup()
 
         HotkeyCenter.shared.install()
         store.onChange = { [weak self] in self?.registerHotkeys() }
@@ -185,6 +198,36 @@ import SwiftUI
         statusItem.menu = menu
         statusItem.button?.performClick(nil)
         statusItem.menu = nil
+    }
+
+    /// The right-click menu's commands, for the shared icon's right-click menu.
+    private var groupActions: [MenuBarAction] {
+        var actions: [MenuBarAction] = []
+        if let release = updater.availableRelease {
+            actions.append(MenuBarAction(id: "update", title: "Update to Panes \(release.version)…"))
+        }
+        actions.append(MenuBarAction(id: "settings", title: "Settings…"))
+        actions.append(MenuBarAction(id: "quit", title: "Quit Panes"))
+        return actions
+    }
+
+    private func performGroupAction(_ action: String) {
+        switch action {
+        case "update": showUpdatesFromMenu()
+        case "settings": showSettings()
+        case "quit": NSApp.terminate(nil)
+        default: break
+        }
+    }
+
+    /// Hides the own icon while grouped and keeps the shared menu's commands current.
+    private func syncGroup() {
+        withObservationTracking {
+            statusItem.isVisible = !group.hidesOwnIcon
+            group.update(actions: groupActions)
+        } onChange: {
+            Task { @MainActor [weak self] in self?.syncGroup() }
+        }
     }
 
     @objc private func showGridFromMenu() {

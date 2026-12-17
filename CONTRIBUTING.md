@@ -37,7 +37,8 @@ an iCloud-synced folder, `codesign` rejects the Finder metadata iCloud adds. The
   Without a second monitor, `bin/dev screen` adds a virtual one.
 - **Match the surrounding code**: its naming, its comment density, and its preference for SwiftUI with
   AppKit only where SwiftUI falls short. Comments explain *why*, not what.
-- **No dependencies.** The package has none, and adding one needs a strong reason.
+- **No new dependencies.** The only one is menubar-kit (the menu bar icon shared with the other MP Consulting
+  apps), and adding another needs a strong reason.
 - **Keep the config file compatible.** Existing `config.json` files must keep loading. New keys need
   defaults so they can be left out.
 - **Update the docs.** User-visible behaviour belongs in `README.md`, and every user-visible change

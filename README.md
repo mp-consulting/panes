@@ -193,7 +193,8 @@ run the command from; `--no-view` skips it. `bin/dev screen 2560 1440` picks ano
 Settings → Displays arranges it like any monitor. Adding or removing a display can switch HDR off on
 your real screens, so the tool turns it back on for every screen that had it, again on exit.
 
-The project is a Swift package with no dependencies:
+The project is a Swift package whose one dependency is [menubar-kit](https://github.com/mp-consulting/menubar-kit), the
+menu bar icon it shares with the other MP Consulting apps:
 
 | Path | What it holds |
 | --- | --- |

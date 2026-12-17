@@ -1,4 +1,5 @@
 import AppKit
+import MPMenuBarKit
 import Observation
 import PanesCore
 
@@ -27,6 +28,8 @@ import PanesCore
     /// Set to send the settings to the Updates card, from an "update available" button; cleared
     /// once they're there.
     var revealUpdates = false
+    /// Set by the app delegate at launch; the General pane turns grouping on and off through it.
+    @ObservationIgnored var menuBarGroup: MenuBarGroup?
     /// True while a shortcut recorder listens: hotkeys are suspended so the keys reach it.
     var isRecordingShortcut = false {
         didSet { if isRecordingShortcut != oldValue { onChange?() } }

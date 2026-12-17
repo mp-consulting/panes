@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Panes is a macOS 26 menu-bar window grid (a native arm64 rebuild of Divvy), written as a Swift 6.2
-package with no dependencies. `README.md` covers features, the config format and the source layout;
+package whose one dependency is menubar-kit (the menu bar icon shared with the other MP Consulting apps). `README.md` covers features, the config format and the source layout;
 `CONTRIBUTING.md` covers the rules for changes. Read them before larger work.
 
 ## Commands
