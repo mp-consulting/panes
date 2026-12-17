@@ -6,6 +6,8 @@ All notable changes to Panes are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-17
+
 ### Added
 - Panes shares one menu bar icon with the other MP Consulting menu bar apps while two or more are running
   ([menubar-kit](https://github.com/mp-consulting/menubar-kit)). Choosing Panes there opens the grid; right-clicking
@@ -202,7 +204,8 @@ All notable changes to Panes are listed here. The format follows
 - Configuration saved as JSON in `~/Library/Application Support/Panes/config.json`.
 - Release workflow that builds, signs, notarizes and attaches a DMG to each published GitHub release.
 
-[Unreleased]: https://github.com/mp-consulting/panes/compare/v1.6.3...HEAD
+[Unreleased]: https://github.com/mp-consulting/panes/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/mp-consulting/panes/compare/v1.6.3...v1.7.0
 [1.6.3]: https://github.com/mp-consulting/panes/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/mp-consulting/panes/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/mp-consulting/panes/compare/v1.6.0...v1.6.1
