@@ -37,7 +37,6 @@ import SwiftUI
         }
         // Lit while the grid is open, as a menu-bar extra is while its menu is.
         gridPanel.visibilityChanged = { [weak self] visible in self?.statusItem.button?.highlight(visible) }
-        store.menuBarGroup = group
         group.start()
         syncGroup()
 
