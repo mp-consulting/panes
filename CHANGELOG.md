@@ -6,6 +6,10 @@ All notable changes to Panes are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Panes always shares one menu bar icon with the other MP Consulting apps while two or more are running. The
+  switch for it is gone.
+
 ## [1.7.0] - 2026-12-17
 
 ### Added

@@ -1,4 +1,3 @@
-import MPMenuBarKit
 import PanesCore
 import ServiceManagement
 import SwiftUI
@@ -365,12 +364,6 @@ struct GeneralPane: View {
                             .toggleStyle(.trailingSwitch)
                             .onChange(of: launchAtLogin) { _, enabled in setLaunchAtLogin(enabled) }
                         if let launchError { IssueLabel(message: launchError).transition(.issue) }
-                        if let group = store.menuBarGroup {
-                            // Off: Panes keeps its own icon even while other MP Consulting apps run.
-                            Toggle("Share one icon with other MP Consulting apps",
-                                   isOn: Binding(get: { group.isEnabled }, set: { group.isEnabled = $0 }))
-                                .toggleStyle(.trailingSwitch)
-                        }
                     }
                     .animation(.issue(reduceMotion), value: launchError)
 
